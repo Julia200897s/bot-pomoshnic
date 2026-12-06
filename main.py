@@ -3,6 +3,7 @@ import os
 import sys
 
 from journal import save_event
+from process_log import log_step
 from knowledge_base import KnowledgeBaseError, find_answer, find_handoff
 
 UNKNOWN_ANSWER = (
@@ -58,6 +59,7 @@ def read_question():
 
 
 def main():
+                case_number=0
     print("Привет! Я помощник первокурсника Бауманки.")
     print("Задай вопрос из базы знаний. Для завершения напиши: выход")
 
@@ -69,6 +71,11 @@ def main():
         if not question:
             print("Бот: Напиши, пожалуйста, вопрос.")
             continue
+        case_number += 1
+        case_id = f"case_{case_number:03d}"
+
+        log_step(case_id, "Получение вопроса")
+        log_step(case_id, "Классификация")
 
          # Проверяем, нужно ли передать вопрос человеку
         handoff = find_handoff(question)
@@ -78,10 +85,12 @@ def main():
 
             # Записываем передачу человеку
             save_event("Помощь", "Передача человеку")
+            log_step(case_id, "Передача человеку")
             continue
 
         # Пробуем найти ответ в базе знаний
         try:
+            log_step(case_id, "Поиск ответа")
             answer = find_answer(question)
 
         # Если база знаний не работает
@@ -90,6 +99,7 @@ def main():
 
             # Записываем ошибку базы знаний
             save_event("Ошибка", "База знаний недоступна")
+            log_step(case_id, "Ошибка базы знаний")
             continue
 
         # Если бот не знает ответа
@@ -98,6 +108,7 @@ def main():
 
             # Записываем неизвестный вопрос
             save_event("Неизвестный вопрос", "Запасной ответ")
+            log_step(case_id, "Запасной ответ")
 
         # Если бот нашёл ответ
         else:
@@ -105,6 +116,7 @@ def main():
 
             # Записываем успешный ответ
             save_event("База знаний", "Бот ответил")
+            log_step(case_id, "Ответ найден")
 
 
 if __name__ == "__main__":
