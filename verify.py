@@ -8,7 +8,7 @@ import hashlib
 prev_hash = "0" * 64
 
 # Открываем журнал
-with open("events.jsonl.", "r", encoding="utf-8") as file:
+with open("events.jsonl", "r", encoding="utf-8") as file:
     lines = file.readlines()
 
 # Проверяем записи по одной
