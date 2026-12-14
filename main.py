@@ -164,8 +164,8 @@ def show_analysis():
 
 
 def main():
-    print("Привет! Я помощник первокурсника Бауманки.")
-    print("Напиши вопрос, /report, /analysis или выход.")
+    print("Привет! Я бот-помощник первокурсника МГТУ им. Н. Э. Баумана.")
+    print("Задай вопрос или введи команду: /report, /analysis, /simulate_failure, выход.")
     number = 0
 
     while True:
@@ -176,7 +176,7 @@ def main():
             break
 
         if question.lower() == "выход":
-            print("Бот: До встречи!")
+            print("Бот: Удачи в учёбе! До встречи!")
             break
         if question.lower() == "/report":
             show_report()
